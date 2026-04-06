@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #faf9f6;
+  --foreground: #1a1a1a;
+  --surface: #ffffff;
+  --surface-hover: #f5f4f1;
+  --border: #e5e3de;
+  --muted: #8a8680;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --highlight-quote: #fef3c7;
+  --highlight-definition: #e0e7ff;
+  --highlight-goal: #d1fae5;
+  --margin-bg: #f8f7f4;
+  --margin-subheading: #6366f1;
+  --margin-summary: #64748b;
+  --margin-definition: #7c3aed;
+  --margin-goal: #059669;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-highlight-quote: var(--highlight-quote);
+  --color-highlight-definition: var(--highlight-definition);
+  --color-highlight-goal: var(--highlight-goal);
+  --color-margin-bg: var(--margin-bg);
+  --color-margin-subheading: var(--margin-subheading);
+  --color-margin-summary: var(--margin-summary);
+  --color-margin-definition: var(--margin-definition);
+  --color-margin-goal: var(--margin-goal);
+  --font-sans: "Lexend", system-ui, sans-serif;
+  --font-serif: "Georgia", serif;
+  --font-dyslexic: "OpenDyslexic", sans-serif;
+  --font-lexend: "Lexend", sans-serif;
+  --font-atkinson: "Atkinson Hyperlegible", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121212;
+    --foreground: #e4e4e4;
+    --surface: #1e1e1e;
+    --surface-hover: #2a2a2a;
+    --border: #333333;
+    --muted: #888888;
+    --margin-bg: #1a1a1a;
+    --highlight-quote: #422006;
+    --highlight-definition: #1e1b4b;
+    --highlight-goal: #064e3b;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-lexend);
+}
+
+/* Smooth transitions for overlay toggles */
+.overlay-annotation {
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.overlay-annotation[data-visible="false"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+.overlay-annotation[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Highlight animations */
+mark[data-type] {
+  transition: background-color 0.25s ease;
+  border-radius: 2px;
+  padding: 1px 2px;
+}
+
+mark[data-type="quote"] {
+  background-color: var(--highlight-quote);
+}
+
+mark[data-type="definition"] {
+  background-color: var(--highlight-definition);
+}
+
+mark[data-type="goal"] {
+  background-color: var(--highlight-goal);
+}
+
+mark[data-type][data-hidden="true"] {
+  background-color: transparent;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
