@@ -32,30 +32,6 @@ export default function ReaderPage() {
   const [error, setError] = useState("");
   const [goal, setGoal] = useState("");
 
-  // Load document from sessionStorage
-  useEffect(() => {
-    const docJson = sessionStorage.getItem("extracted-document");
-    const savedGoal = sessionStorage.getItem("reading-goal") || "";
-
-    if (!docJson) {
-      router.push("/");
-      return;
-    }
-
-    try {
-      const doc = JSON.parse(docJson) as ExtractedDocument;
-      setDocument(doc);
-      setGoal(savedGoal);
-      setLoading(false);
-
-      // Trigger analysis
-      analyzeDocument(doc, savedGoal);
-    } catch {
-      setError("Failed to load document");
-      setLoading(false);
-    }
-  }, [router]);
-
   const analyzeDocument = useCallback(
     async (doc: ExtractedDocument, readingGoal: string) => {
       setAnalyzing(true);
@@ -94,6 +70,30 @@ export default function ReaderPage() {
     },
     []
   );
+
+  // Load document from sessionStorage
+  useEffect(() => {
+    const docJson = sessionStorage.getItem("extracted-document");
+    const savedGoal = sessionStorage.getItem("reading-goal") || "";
+
+    if (!docJson) {
+      router.push("/");
+      return;
+    }
+
+    try {
+      const doc = JSON.parse(docJson) as ExtractedDocument;
+      setDocument(doc);
+      setGoal(savedGoal);
+      setLoading(false);
+
+      // Trigger analysis
+      analyzeDocument(doc, savedGoal);
+    } catch {
+      setError("Failed to load document");
+      setLoading(false);
+    }
+  }, [router, analyzeDocument]);
 
   if (loading) {
     return (
